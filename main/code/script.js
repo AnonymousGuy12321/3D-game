@@ -1,26 +1,53 @@
 import * as THREE from 'three';
 
 const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d")
- const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87ceeb); // Sky blue
 
-    // Create a 3D Cube (Geometry + Material = Mesh)
-    const geometry = new THREE.BoxGeometry();
-    const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
-    const cube = new THREE.Mesh(geometry, material);
-    scene.add(cube);
+const camera = new THREE.PerspectiveCamera(60, 500 / 500, 0.1, 1000);
+camera.position.set(3, 3, 3);
+camera.lookAt(0, 0, 0);
 
-    camera.position.z = 5;
+// 1. Load your single sprite-sheet image (e.g., a 4x4 grid of block textures)
+const loader = new THREE.TextureLoader();
 
-    // Animation Loop
-    function animate() {
-      cube.rotation.x += 0.01;
-      cube.rotation.y += 0.01;
-      renderer.render(scene, camera);
-    }
-    renderer.setAnimationLoop(animate)
+loader.load('../assets/missingTexture.png', (atlas) => {
+  atlas.magFilter = THREE.NearestFilter;
+  atlas.colorSpace = THREE.SRGBColorSpace;
+
+  const types = 1;
+  const rowLength = 6;
+
+  function getTile(col, row) {
+    row = types - 1 - row;
+    const tile = atlas.clone();
+    tile.needsUpdate = true;
+    tile.repeat.set(1 / rowLength, 1 / types);
+    tile.offset.set(col / rowLength, row / types);
+    return new THREE.MeshStandardMaterial({ map: tile });
+  }
+
+  const grassMaterials = [
+    getTile(0, 0), // Right side
+    getTile(1, 0), // Left side
+    getTile(2, 0), // Top
+    getTile(3, 0), // Bottom
+    getTile(4, 0), // Front
+    getTile(5, 0)  // Back
+  ];
+
+  const geometry = new THREE.BoxGeometry(1, 1, 1);
+  const grassBlock = new THREE.Mesh(geometry, grassMaterials);
+  scene.add(grassBlock);
+  renderer.render(scene, camera)
+});
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+scene.add(ambientLight);
+
+const sunLight = new THREE.DirectionalLight(0xffffff, 1);
+sunLight.position.set(5, 10, 7);
+scene.add(sunLight);
+
+const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+renderer.setSize(500, 500);
