@@ -44,21 +44,26 @@ loader.load('../assets/block_textures.png', (atlas) => {
     return new THREE.MeshStandardMaterial({ map: tile });
   }
   const geometry = new THREE.BoxGeometry(1, 1, 1);
+  const blockMaterials = [];
+  for(let i = 1; i < types; i++){
+    blockMaterials.push(
+    [
+      getTile(0, i), // Right side
+      getTile(1, i), // Left side
+      getTile(2, i), // Top
+      getTile(3, i), // Bottom
+      getTile(4, i), // Front
+      getTile(5, i)  // Back
+    ]
+  )
+  }
+  console.log(blockMaterials)
   for(let i = 0; i < map.length; i++){
     for(let j = 0; j < map[i].length; j++){
       for(let k = 0; k < map[i][j].length; k++){
         const id = map[i][j][k]
-        if(!id)continue;
-        const row = id - 1
-        const blockMaterials = [
-          getTile(0, row), // Right side
-          getTile(1, row), // Left side
-          getTile(2, row), // Top
-          getTile(3, row), // Bottom
-          getTile(4, row), // Front
-          getTile(5, row)  // Back
-        ];
-        const block = new THREE.Mesh(geometry, blockMaterials);
+        const blockMaterial = blockMaterials[id]
+        const block = new THREE.Mesh(geometry, blockMaterial);
         block.position.set(i, j, k)
         scene.add(block);
       }
