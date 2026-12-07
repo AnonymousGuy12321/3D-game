@@ -1,21 +1,38 @@
 import * as THREE from 'three';
 
+const map = [
+  [
+    [0, 0, 0],
+    [0, 0, 0],
+    [1, 1, 1]
+  ],
+  [
+    [0, 0, 0],
+    [0, 0, 0],
+    [1, 2, 1]
+  ],
+  [
+    [0, 0, 0],
+    [0, 0, 0],
+    [1, 1, 1]
+  ]
+]
 const canvas = document.getElementById("canvas");
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb); // Sky blue
 
 const camera = new THREE.PerspectiveCamera(60, 500 / 500, 0.1, 1000);
-camera.position.set(3, 3, 3);
+camera.position.set(5, 5, 5);
 camera.lookAt(0, 0, 0);
 
 // 1. Load your single sprite-sheet image (e.g., a 4x4 grid of block textures)
 const loader = new THREE.TextureLoader();
 
-loader.load('../assets/missingTexture.png', (atlas) => {
+loader.load('../assets/block_textures.png', (atlas) => {
   atlas.magFilter = THREE.NearestFilter;
   atlas.colorSpace = THREE.SRGBColorSpace;
 
-  const types = 1;
+  const types = 2;
   const rowLength = 6;
 
   function getTile(col, row) {
@@ -26,19 +43,27 @@ loader.load('../assets/missingTexture.png', (atlas) => {
     tile.offset.set(col / rowLength, row / types);
     return new THREE.MeshStandardMaterial({ map: tile });
   }
-
-  const grassMaterials = [
-    getTile(0, 0), // Right side
-    getTile(1, 0), // Left side
-    getTile(2, 0), // Top
-    getTile(3, 0), // Bottom
-    getTile(4, 0), // Front
-    getTile(5, 0)  // Back
-  ];
-
   const geometry = new THREE.BoxGeometry(1, 1, 1);
-  const grassBlock = new THREE.Mesh(geometry, grassMaterials);
-  scene.add(grassBlock);
+  for(let i = 0; i < map.length; i++){
+    for(let j = 0; j < map[i].length; j++){
+      for(let k = 0; k < map[i][j].length; k++){
+        const id = map[i][j][k]
+        if(!id)continue;
+        const row = id - 1
+        const blockMaterials = [
+          getTile(0, row), // Right side
+          getTile(1, row), // Left side
+          getTile(2, row), // Top
+          getTile(3, row), // Bottom
+          getTile(4, row), // Front
+          getTile(5, row)  // Back
+        ];
+        const block = new THREE.Mesh(geometry, blockMaterials);
+        block.position.set(i, j, k)
+        scene.add(block);
+      }
+    }
+  }
   renderer.render(scene, camera)
 });
 
