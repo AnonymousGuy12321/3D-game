@@ -171,19 +171,19 @@ let yawRadians = Math.atan2(direction.z, direction.x);
 let playerDir = yawRadians
 
 function movePlayer(){
-  if(keys["w"]){
+  if(keys["w"] || keys["W"]){
     playerPosition[0]+=playerSpeed*Math.cos(playerDir)
     playerPosition[2]+=playerSpeed*Math.sin(playerDir)
   }
-  if(keys["a"]){
+  if(keys["a"] || keys["A"]){
     playerPosition[0]+=playerSpeed*Math.cos(playerDir-Math.PI/2)
     playerPosition[2]+=playerSpeed*Math.sin(playerDir-Math.PI/2)
   }
-  if(keys["s"]){
+  if(keys["s"] || keys["S"]){
     playerPosition[0]-=playerSpeed*Math.cos(playerDir)
     playerPosition[2]-=playerSpeed*Math.sin(playerDir)
   }
-  if(keys["d"]){
+  if(keys["d"] || keys["D"]){
     playerPosition[0]+=playerSpeed*Math.cos(playerDir+Math.PI/2)
     playerPosition[2]+=playerSpeed*Math.sin(playerDir+Math.PI/2)
   }
@@ -199,6 +199,20 @@ function updateAngle(){
   yawRadians = Math.atan2(direction.z, direction.x);
   playerDir = yawRadians
 }
+
+const ui = document.getElementById("ui")
+const ctx = ui.getContext("2d");
+ctx.strokeStyle="white"
+ctx.lineWidth = "3"
+ctx.beginPath()
+ctx.moveTo(ui.width/2-20,ui.height/2)
+ctx.lineTo(ui.width/2+20,ui.height/2)
+ctx.stroke()
+ctx.beginPath()
+ctx.moveTo(ui.width/2,ui.height/2-20)
+ctx.lineTo(ui.width/2,ui.height/2+20)
+ctx.stroke()
+
 function gameLoop(){
   //buildMap();
   movePlayer()
