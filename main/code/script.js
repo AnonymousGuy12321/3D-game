@@ -100,15 +100,15 @@ scene.add(sunLight);
 // 1. Load your single sprite-sheet image (e.g., a 4x4 grid of block textures)
 const loader = new THREE.TextureLoader();
 
-const atlas = await loader.loadAsync(`../assets/block_textures.png?t=${Date.now()}`)
-atlas.magFilter = THREE.NearestFilter;
-atlas.colorSpace = THREE.SRGBColorSpace;
+const atlas_blocks = await loader.loadAsync(`../assets/block_textures.png?t=${Date.now()}`)
+atlas_blocks.magFilter = THREE.NearestFilter;
+atlas_blocks.colorSpace = THREE.SRGBColorSpace;
 const types = 5;
 const rowLength = 6;
 
 function getTile(col, row) {
   row = types - 1 - row;
-  const tile = atlas.clone();
+  const tile = atlas_blocks.clone();
   tile.needsUpdate = true;
   tile.repeat.set(1 / rowLength, 1 / types);
   tile.offset.set(col / rowLength, row / types);
@@ -118,6 +118,26 @@ function getTile(col, row) {
     side: THREE.DoubleSide 
   });
 }
+
+const atlas_pointer = await loader.loadAsync(`../assets/pointer_textures.png?t=${Date.now()}`)
+atlas_pointer.magFilter = THREE.NearestFilter;
+atlas_pointer.colorSpace = THREE.SRGBColorSpace;
+function getTile2(col) {
+  const tile = atlas_pointer.clone();
+  tile.needsUpdate = true;
+  tile.repeat.set(1 / 6, 1 / 1);
+  tile.offset.set(col/ 6, 0);
+  return new THREE.MeshLambertMaterial({
+    map: tile,
+    alphaTest: 0.5,
+    side: THREE.DoubleSide 
+  });
+}
+let pointerMaterials = []
+for(let i = 0; i < 6; i++){
+  pointerMaterials.push(getTile2(0))
+}
+
 const blockGeometry = new THREE.BoxGeometry(1, 1, 1);
 const blockMaterials = [];
 for(let i = 1; i <= types; i++){
@@ -159,66 +179,122 @@ canvas.addEventListener('click', () => {
 });
 buildMap()
 
+const player = {
+  position:[4.5, 2, 10],
+  dir:0,
+  facing:null,
+  facingBlock:null,
+  speed:0.2,
+  hitting:false,
+  hitCooldown:0
+}
 const keys = {}
 window.addEventListener("keydown", (event)=>{keys[event.key]=true})
 window.addEventListener("keyup", (event)=>{keys[event.key]=false})
-const playerSpeed = 0.2
-let playerPosition = [4.5, 2, 10]
+player.position = [4.5, 2, 10]
 //to clarify, the angle part is AI, i can't figure out a way to get it
 const direction = new THREE.Vector3();
 controls.getDirection(direction);
 let yawRadians = Math.atan2(direction.z, direction.x);
-let playerDir = yawRadians
+player.dir = yawRadians
 
 function movePlayer(){
   if(keys["w"] || keys["W"]){
-    playerPosition[0]+=playerSpeed*Math.cos(playerDir)
-    playerPosition[2]+=playerSpeed*Math.sin(playerDir)
+    player.position[0]+=player.speed*Math.cos(player.dir)
+    player.position[2]+=player.speed*Math.sin(player.dir)
   }
   if(keys["a"] || keys["A"]){
-    playerPosition[0]+=playerSpeed*Math.cos(playerDir-Math.PI/2)
-    playerPosition[2]+=playerSpeed*Math.sin(playerDir-Math.PI/2)
+    player.position[0]+=player.speed*Math.cos(player.dir-Math.PI/2)
+    player.position[2]+=player.speed*Math.sin(player.dir-Math.PI/2)
   }
   if(keys["s"] || keys["S"]){
-    playerPosition[0]-=playerSpeed*Math.cos(playerDir)
-    playerPosition[2]-=playerSpeed*Math.sin(playerDir)
+    player.position[0]-=player.speed*Math.cos(player.dir)
+    player.position[2]-=player.speed*Math.sin(player.dir)
   }
   if(keys["d"] || keys["D"]){
-    playerPosition[0]+=playerSpeed*Math.cos(playerDir+Math.PI/2)
-    playerPosition[2]+=playerSpeed*Math.sin(playerDir+Math.PI/2)
+    player.position[0]+=player.speed*Math.cos(player.dir+Math.PI/2)
+    player.position[2]+=player.speed*Math.sin(player.dir+Math.PI/2)
   }
   if(keys[" "]){
-    playerPosition[1]+=playerSpeed
+    player.position[1]+=player.speed
   }
   if(keys["Shift"]){
-    playerPosition[1]-=playerSpeed
+    player.position[1]-=player.speed
   }
 }
 function updateAngle(){
   controls.getDirection(direction);
   yawRadians = Math.atan2(direction.z, direction.x);
-  playerDir = yawRadians
+  player.dir = yawRadians
 }
 
-const ui = document.getElementById("ui")
-const ctx = ui.getContext("2d");
-ctx.strokeStyle="white"
-ctx.lineWidth = "3"
-ctx.beginPath()
-ctx.moveTo(ui.width/2-20,ui.height/2)
-ctx.lineTo(ui.width/2+20,ui.height/2)
-ctx.stroke()
-ctx.beginPath()
-ctx.moveTo(ui.width/2,ui.height/2-20)
-ctx.lineTo(ui.width/2,ui.height/2+20)
-ctx.stroke()
+const raycaster = new THREE.Raycaster();
+const center = new THREE.Vector2(0, 0);
+function getObjectInFront() {
+  raycaster.setFromCamera(center, camera);
+  const intersects = raycaster.intersectObjects(scene.children.filter(c=>c!==pointer), true);
+  if (intersects.length > 0) {
+    return intersects[0].object;
+  }
+  return null;
+}
+
+const pointerGeometry = new THREE.BoxGeometry(1.01, 1.01, 1.01);
+const pointer = new THREE.Mesh(pointerGeometry, pointerMaterials);
+scene.add(pointer)
+function blockPointer(){
+  player.facingBlock = getObjectInFront()
+  player.facing = player.facingBlock ? player.facingBlock.position : null
+  if(!player.facing){
+    pointer.visible = false;
+    return;
+  }else{
+    pointer.visible=true;
+  }
+  pointer.position.set(player.facing.x, player.facing.y, player.facing.z)
+}
+
+canvas.addEventListener("pointerdown", ()=>{if(player.hitCooldown <= 0)player.hitting = true;})
+canvas.addEventListener("pointerup", ()=>{player.hitting = false})
+
+function interaction(){
+  if(!controls.isLocked)player.hitCooldown = 2;
+  if(player.hitting && player.facing && player.hitCooldown <= 0){
+    scene.remove(player.facingBlock)
+    map[player.facing.x + player.facing.z * width + player.facing.y * width * length] = 0
+    player.hitCooldown = 1
+  }
+  if(player.hitCooldown > 0){
+    player.hitCooldown-=0.05
+  }else{
+    player.hitCooldown = 0
+  }
+  console.log(player.hitCooldown)
+}
 
 function gameLoop(){
-  //buildMap();
   movePlayer()
   updateAngle()
-  camera.position.set(playerPosition[0], playerPosition[1], playerPosition[2]);
+  camera.position.set(player.position[0], player.position[1], player.position[2]);
+  blockPointer()
+  interaction()
   renderer.render(scene, camera)
   requestAnimationFrame(gameLoop);
 }
 gameLoop()
+
+const ui = document.getElementById("ui")
+const ctx = ui.getContext("2d");
+function drawCrosshair(){
+  ctx.strokeStyle="white"
+  ctx.lineWidth = "3"
+  ctx.beginPath()
+  ctx.moveTo(ui.width/2-15,ui.height/2)
+  ctx.lineTo(ui.width/2+15,ui.height/2)
+  ctx.stroke()
+  ctx.beginPath()
+  ctx.moveTo(ui.width/2,ui.height/2-15)
+  ctx.lineTo(ui.width/2,ui.height/2+15)
+  ctx.stroke()
+}
+drawCrosshair()
