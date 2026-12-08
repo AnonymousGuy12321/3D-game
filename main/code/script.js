@@ -2,19 +2,29 @@ import * as THREE from 'three';
 
 const map = [
   [
-    [0, 0, 0],
-    [0, 0, 0],
-    [1, 1, 1]
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [3, 3, 3, 3, 3]
   ],
   [
-    [0, 0, 0],
-    [0, 0, 0],
-    [1, 2, 1]
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [3, 2, 2, 2, 3]
   ],
   [
-    [0, 0, 0],
-    [0, 0, 0],
-    [1, 1, 1]
+    [0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0],
+    [3, 2, 2, 2, 3]
+  ],
+  [
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [3, 2, 2, 2, 3]
+  ],
+  [
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [3, 3, 3, 3, 3]
   ]
 ]
 const canvas = document.getElementById("canvas");
@@ -43,7 +53,6 @@ loader.load('../assets/block_textures.png', (atlas) => {
     tile.offset.set(col / rowLength, row / types);
     return new THREE.MeshStandardMaterial({ map: tile });
   }
-  //PLACEHOLDER COMMENT OMG
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   const blockMaterials = [];
   for(let i = 1; i <= types; i++){
