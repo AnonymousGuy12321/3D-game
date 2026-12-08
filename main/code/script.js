@@ -32,7 +32,7 @@ loader.load('../assets/block_textures.png', (atlas) => {
   atlas.magFilter = THREE.NearestFilter;
   atlas.colorSpace = THREE.SRGBColorSpace;
 
-  const types = 2;
+  const types = 3;
   const rowLength = 6;
 
   function getTile(col, row) {
@@ -43,26 +43,29 @@ loader.load('../assets/block_textures.png', (atlas) => {
     tile.offset.set(col / rowLength, row / types);
     return new THREE.MeshStandardMaterial({ map: tile });
   }
+  //PLACEHOLDER COMMENT OMG
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   const blockMaterials = [];
-  for(let i = 1; i < types; i++){
+  for(let i = 1; i <= types; i++){
+    const row = i - 1
     blockMaterials.push(
     [
-      getTile(0, i), // Right side
-      getTile(1, i), // Left side
-      getTile(2, i), // Top
-      getTile(3, i), // Bottom
-      getTile(4, i), // Front
-      getTile(5, i)  // Back
+      getTile(0, row), // Right side
+      getTile(1, row), // Left side
+      getTile(2, row), // Top
+      getTile(3, row), // Bottom
+      getTile(4, row), // Front
+      getTile(5, row)  // Back
     ]
   )
   }
-  console.log(blockMaterials)
+  console.log(blockMaterials);
   for(let i = 0; i < map.length; i++){
     for(let j = 0; j < map[i].length; j++){
       for(let k = 0; k < map[i][j].length; k++){
         const id = map[i][j][k]
-        const blockMaterial = blockMaterials[id]
+        if(!id)continue;
+        const blockMaterial = blockMaterials[id - 1]
         const block = new THREE.Mesh(geometry, blockMaterial);
         block.position.set(i, j, k)
         scene.add(block);
