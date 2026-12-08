@@ -57,6 +57,7 @@ loader.load('../assets/block_textures.png', (atlas) => {
   const blockMaterials = [];
   for(let i = 1; i <= types; i++){
     const row = i - 1
+    //mate
     blockMaterials.push(
     [
       getTile(0, row), // Right side
