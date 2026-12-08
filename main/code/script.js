@@ -162,7 +162,7 @@ buildMap()
 const keys = {}
 window.addEventListener("keydown", (event)=>{keys[event.key]=true})
 window.addEventListener("keyup", (event)=>{keys[event.key]=false})
-const playerSpeed = 0.1
+const playerSpeed = 0.2
 let playerPosition = [4.5, 2, 10]
 //to clarify, the angle part is AI, i can't figure out a way to get it
 const direction = new THREE.Vector3();
