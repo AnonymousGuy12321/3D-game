@@ -87,7 +87,7 @@ const canvas = document.getElementById("canvas");
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb); // Sky blue
 
-const camera = new THREE.PerspectiveCamera(60, 500 / 500, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(60, 700 / 700, 0.1, 1000);
 camera.position.set(4.5, 2, 10);
 camera.lookAt(0, 0, 0);
 
@@ -151,7 +151,7 @@ function buildMap(){
 
 const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false });
 renderer.setPixelRatio(1)
-renderer.setSize(500, 500);
+renderer.setSize(700, 700);
 
 const controls = new PointerLockControls(camera, renderer.domElement);
 canvas.addEventListener('click', () => {
