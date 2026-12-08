@@ -285,7 +285,12 @@ gameLoop()
 
 const ui = document.getElementById("ui")
 const ctx = ui.getContext("2d");
-function drawCrosshair(){
+function drawUI(){
+  const hotbar_img = new Image()
+  hotbar_img.src = `../assets/hotbar_textures.png?t=${Date.now()}`
+  hotbar_img.onload=()=>{
+    ctx.drawImg(hotbar_img, 0, 0)
+  }
   ctx.strokeStyle="white"
   ctx.lineWidth = "3"
   ctx.beginPath()
@@ -297,4 +302,4 @@ function drawCrosshair(){
   ctx.lineTo(ui.width/2,ui.height/2+15)
   ctx.stroke()
 }
-drawCrosshair()
+drawUI()
