@@ -186,7 +186,8 @@ const player = {
   facingBlock:null,
   speed:0.2,
   hitting:false,
-  hitCooldown:0
+  hitCooldown:0,
+  holding:1
 }
 const keys = {}
 window.addEventListener("keydown", (event)=>{keys[event.key]=true})
@@ -269,7 +270,6 @@ function interaction(){
   }else{
     player.hitCooldown = 0
   }
-  console.log(player.hitCooldown)
 }
 
 function gameLoop(){
@@ -289,7 +289,7 @@ function drawUI(){
   const hotbar_img = new Image()
   hotbar_img.src = `../assets/hotbar_textures.png?t=${Date.now()}`
   hotbar_img.onload=()=>{
-    ctx.drawImg(hotbar_img, 0, 0)
+    ctx.drawImage(hotbar_img, 35, 615, 637, 77)
   }
   ctx.strokeStyle="white"
   ctx.lineWidth = "3"
