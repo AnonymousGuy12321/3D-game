@@ -242,9 +242,9 @@ const player = {
   dir:0,
   boundingBox:[
     [4.2, 4.8],
-    [1.7, 2.3],
+    [2, 0],
     [9.7, 10.3]
-  ].
+  ],
   facingCoord:null,
   facingBlock:null,
   facingSide:null,
