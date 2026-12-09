@@ -187,10 +187,19 @@ const player = {
   speed:0.2,
   hitting:false,
   hitCooldown:0,
-  holding:1
+  holding:null,
+  inventory_index:1
 }
+const inventory_pointer = document.getElementById("inventory_pointer")
 const keys = {}
-window.addEventListener("keydown", (event)=>{keys[event.key]=true})
+window.addEventListener("keydown", (event)=>{
+  keys[event.key]=true
+  const numkey = Number(event.key)
+  if(numkey){
+    player.inventory_index = numkey
+    inventory_pointer.style.left = `${33+70*(numkey-1)}px`
+  }
+})
 window.addEventListener("keyup", (event)=>{keys[event.key]=false})
 player.position = [4.5, 2, 10]
 //to clarify, the angle part is AI, i can't figure out a way to get it

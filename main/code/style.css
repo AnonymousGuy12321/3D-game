@@ -26,7 +26,10 @@ body{
 }
 #inventory_pointer{
     position:absolute;
-    top:611px;
-    left:50px;
+    top:613px;
+    left:33px;
+    /*
+    left:33px; shift 70px every slot
+    */
     z-index:2;
 }
