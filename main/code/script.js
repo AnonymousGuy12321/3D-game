@@ -18,68 +18,109 @@ const nestedMap = [
   V
   */
   [
-    [0, 1, 1, 1, 1, 1, 0],
-    [1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 2, 2, 2, 1, 1],
-    [1, 1, 2, 2, 2, 1, 1],
-    [1, 1, 2, 2, 2, 1, 1],
-    [1, 1, 1, 4, 1, 1, 1],
-    [0, 1, 1, 4, 1, 1, 0],
+    [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+    [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
   ],
   [
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 3, 3, 3, 0, 0],
-    [0, 0, 3, 0, 3, 0, 0],
-    [0, 0, 3, 0, 3, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0]
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 5, 5, 5, 5, 5, 5, 5, 1, 1],
+    [1, 1, 5, 5, 5, 5, 5, 5, 5, 1, 1],
+    [1, 1, 5, 3, 5, 5, 5, 5, 5, 1, 1],
+    [1, 1, 5, 5, 5, 5, 5, 5, 5, 1, 1],
+    [1, 1, 5, 5, 5, 5, 5, 5, 5, 1, 1],
+    [1, 1, 5, 5, 5, 5, 5, 5, 5, 1, 1],
+    [1, 1, 5, 5, 5, 5, 5, 5, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
   ],
   [
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 3, 5, 3, 0, 0],
-    [0, 0, 5, 0, 5, 0, 0],
-    [0, 0, 3, 0, 3, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 4, 5, 5, 5, 5, 5, 4, 0, 0],
+    [0, 0, 3, 3, 0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 3, 0, 0, 0, 4, 0, 5, 0, 0],
+    [0, 0, 3, 3, 0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 5, 0, 0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 5, 0, 0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 4, 5, 5, 0, 5, 5, 4, 0, 0],
+    [0, 0, 7, 7, 0, 0, 0, 7, 7, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   ],
   [
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 3, 3, 3, 0, 0],
-    [0, 3, 3, 3, 3, 3, 0],
-    [0, 3, 3, 3, 3, 3, 0],
-    [0, 3, 3, 3, 3, 3, 0],
-    [0, 0, 3, 3, 3, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 4, 5, 6, 6, 6, 5, 4, 0, 0],
+    [0, 0, 5, 0, 0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 3, 3, 0, 0, 0, 0, 6, 0, 0],
+    [0, 0, 6, 0, 0, 0, 0, 0, 6, 0, 0],
+    [0, 0, 6, 0, 0, 0, 0, 0, 6, 0, 0],
+    [0, 0, 5, 0, 0, 0, 0, 0, 5, 0, 0],
+    [0, 0, 4, 6, 5, 0, 5, 6, 4, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   ],
   [
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 3, 3, 3, 0, 0],
-    [0, 0, 3, 3, 3, 0, 0],
-    [0, 0, 3, 3, 3, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 0],
+    [0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0],
+    [0, 0, 3, 3, 0, 0, 0, 0, 4, 0, 0],
+    [0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0],
+    [0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0],
+    [0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0],
+    [0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   ],
   [
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 3, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
+    [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
+    [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
+    [0, 5, 3, 3, 5, 5, 5, 5, 5, 5, 0],
+    [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
+    [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
+    [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
+    [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
+    [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   ],
   [
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 5, 5, 5, 5, 5, 5, 5, 0, 0],
+    [0, 0, 5, 5, 5, 5, 5, 5, 5, 0, 0],
+    [0, 0, 3, 3, 5, 5, 5, 5, 5, 0, 0],
+    [0, 0, 5, 5, 5, 5, 5, 5, 5, 0, 0],
+    [0, 0, 5, 5, 5, 5, 5, 5, 5, 0, 0],
+    [0, 0, 5, 5, 5, 5, 5, 5, 5, 0, 0],
+    [0, 0, 5, 5, 5, 5, 5, 5, 5, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   ],
+  [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 3, 3, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
 ]
 const map = nestedMap.flat(2)
 
@@ -103,7 +144,7 @@ const loader = new THREE.TextureLoader();
 const atlas_blocks = await loader.loadAsync(`../assets/block_textures.png?t=${Date.now()}`)
 atlas_blocks.magFilter = THREE.NearestFilter;
 atlas_blocks.colorSpace = THREE.SRGBColorSpace;
-const types = 5;
+const types = 9;
 const rowLength = 6;
 
 function getTile(col, row) {
@@ -153,8 +194,8 @@ for(let i = 1; i <= types; i++){
   ]
 )
 }
-const width = 7
-const length = 7
+const width = 11
+const length = 11
 function buildMap(){
   for(let i = 0; i < map.length; i++){
     const y = Math.floor(i/(width*length))
@@ -168,7 +209,24 @@ function buildMap(){
     scene.add(block);
   }
 }
-
+class item{
+  constructor(name, type, textureID){
+    this.name = name;
+    this.type = type
+    this.textureID = textureID;
+  }
+}
+const itemList = [
+  new item("grass", "block", "1"),
+  new item("bedrock", "block", "2"),
+  new item("stone", "block", "3"),
+  new item("log", "block", "4"),
+  new item("plank", "block", "5"),
+  new item("glass", "block", "6"),
+  new item("leaves", "block", "7"),
+  new item("dirt", "block", "8"),
+  new item("sand", "block", "9"),
+]
 const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false });
 renderer.setPixelRatio(1)
 renderer.setSize(700, 700);
@@ -182,13 +240,24 @@ buildMap()
 const player = {
   position:[4.5, 2, 10],
   dir:0,
-  facing:null,
+  boundingBox:[
+    [4.2, 4.8],
+    [1.7, 2.3],
+    [9.7, 10.3]
+  ].
+  facingCoord:null,
   facingBlock:null,
+  facingSide:null,
+  setCoord:null,
   speed:0.2,
   hitting:false,
   hitCooldown:0,
+  intCooldown:0,
   holding:null,
-  inventory_index:1
+  inventory_index:1,
+  inventory:[
+    1, 2, 3, 4, 5, 6, 7, 8, 9
+  ]
 }
 const inventory_pointer = document.getElementById("inventory_pointer")
 const keys = {}
@@ -198,10 +267,13 @@ window.addEventListener("keydown", (event)=>{
   if(numkey){
     player.inventory_index = numkey
     inventory_pointer.style.left = `${33+70*(numkey-1)}px`
+    player.holding = itemList[player.inventory[numkey - 1] - 1]
   }
 })
+player.holding = itemList[player.inventory[player.inventory_index - 1] - 1]
+
 window.addEventListener("keyup", (event)=>{keys[event.key]=false})
-player.position = [4.5, 2, 10]
+player.position = [5.5, 3, 12]
 //to clarify, the angle part is AI, i can't figure out a way to get it
 const direction = new THREE.Vector3();
 controls.getDirection(direction);
@@ -231,6 +303,11 @@ function movePlayer(){
   if(keys["Shift"]){
     player.position[1]-=player.speed
   }
+  if(keys["Control"]){
+    ctrlKey = true;
+  }else{
+    ctrlKey = false;
+  }
 }
 function updateAngle(){
   controls.getDirection(direction);
@@ -244,7 +321,7 @@ function getObjectInFront() {
   raycaster.setFromCamera(center, camera);
   const intersects = raycaster.intersectObjects(scene.children.filter(c=>c!==pointer), true);
   if (intersects.length > 0) {
-    return intersects[0].object;
+    return {block:intersects[0].object, side:intersects[0].face.normal};
   }
   return null;
 }
@@ -253,25 +330,58 @@ const pointerGeometry = new THREE.BoxGeometry(1.01, 1.01, 1.01);
 const pointer = new THREE.Mesh(pointerGeometry, pointerMaterials);
 scene.add(pointer)
 function blockPointer(){
-  player.facingBlock = getObjectInFront()
-  player.facing = player.facingBlock ? player.facingBlock.position : null
-  if(!player.facing){
+  const objectInFront = getObjectInFront()
+  player.facingCoord = player.facingBlock ? player.facingBlock.position : null
+  if(!objectInFront){
     pointer.visible = false;
+    player.facingBlock = null
+    player.facingSide = null
+    player.facingCoord = null
+    player.setCoord = null
     return;
-  }else{
-    pointer.visible=true;
   }
-  pointer.position.set(player.facing.x, player.facing.y, player.facing.z)
+  pointer.visible=true;
+  player.facingBlock = objectInFront.block
+  player.facingSide = objectInFront.side
+  player.facingCoord = player.facingBlock.position
+  const b = player.facingBlock.position
+  const s = player.facingSide
+  player.setCoord = {x: b.x+s.x,y: b.y+s.y,z: b.z+s.z}
+  pointer.position.set(player.facingCoord.x, player.facingCoord.y, player.facingCoord.z)
 }
-
-canvas.addEventListener("pointerdown", ()=>{if(player.hitCooldown <= 0)player.hitting = true;})
-canvas.addEventListener("pointerup", ()=>{player.hitting = false})
+let ctrlKey = false;
+canvas.addEventListener("pointerdown", (event)=>{
+  if(event.button===0 && player.hitCooldown <= 0 && !ctrlKey){
+    player.hitting = true;
+  }
+  if (event.button === 2 || (event.button === 0 && ctrlKey)) {
+    if(player.intCooldown <= 0){
+      player.interact = true;
+    }
+  }
+})
+canvas.addEventListener("pointerup", (event)=>{
+  if(event.button === 0){
+    player.hitting = false
+  }
+  if (event.button === 2 || (event.button === 0 && ctrlKey)) {
+    player.interact = false;
+  }
+})
+document.addEventListener('keydown', (event) => {
+  if (event.ctrlKey) {
+    event.preventDefault();
+  }
+})
 
 function interaction(){
-  if(!controls.isLocked)player.hitCooldown = 2;
-  if(player.hitting && player.facing && player.hitCooldown <= 0){
+  if(!controls.isLocked){
+    player.hitCooldown = 2;
+    player.intCooldown = 2;
+  }
+  if(player.hitting && player.facingCoord && player.hitCooldown <= 0){
     scene.remove(player.facingBlock)
-    map[player.facing.x + player.facing.z * width + player.facing.y * width * length] = 0
+    map[player.facingCoord.x + player.facingCoord.z * width + player.facingCoord.y * width * length] = 0
     player.hitCooldown = 1
   }
   if(player.hitCooldown > 0){
@@ -279,7 +389,25 @@ function interaction(){
   }else{
     player.hitCooldown = 0
   }
+
+  if(player.interact && player.facingCoord && player.intCooldown <= 0){
+    const distance = Math.hypot(player.setCoord.x-player.position[0], player.setCoord.y+0.5-player.position[1], player.setCoord.z-player.position[2])
+    if(player.holding.type === "block" && !outOfBound(player.setCoord) && distance > 1){
+      const blockMaterial = blockMaterials[player.holding.textureID - 1]
+      const block = new THREE.Mesh(blockGeometry, blockMaterial);
+      block.position.set(player.setCoord.x, player.setCoord.y, player.setCoord.z)
+      scene.add(block)
+      map[player.setCoord.x + player.setCoord.z * width + player.setCoord.y * width * length] = player.holding.textureID
+    }
+    player.intCooldown = 1
+  }
+  if(player.intCooldown > 0){
+    player.intCooldown-=0.05
+  }else{
+    player.intCooldown = 0
+  }
 }
+const outOfBound = (p) => (p.x < 0 || p.x > 10 || p.y < 0 || p.y > 7 || p.z < 0 || p.z > 10)
 
 function gameLoop(){
   movePlayer()
@@ -299,6 +427,16 @@ function drawUI(){
   hotbar_img.src = `../assets/hotbar_textures.png?t=${Date.now()}`
   hotbar_img.onload=()=>{
     ctx.drawImage(hotbar_img, 35, 615, 637, 77)
+    for(let i = 0; i < 9; i++){
+      const itemData = itemList[player.inventory[i] - 1]
+      if(itemData.type === "block"){
+        const blockTextureImage = new Image();
+        blockTextureImage.src = `../assets/block_textures.png?t=${Date.now()}`;
+        blockTextureImage.onload=()=>{
+          ctx.drawImage(blockTextureImage, 0, (itemData.textureID-1)*48, 48, 48, 33+70*i + 17, 615 + 15, 48, 48);
+        }
+      }
+    }
   }
   ctx.strokeStyle="white"
   ctx.lineWidth = "3"
