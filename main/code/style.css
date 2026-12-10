@@ -8,12 +8,12 @@ body{
 }
 #canvas{
     border:2px solid black;
-    position:absolute;
+    position:relative;
     top:0px;
     left:0px;
 }
 #ui{
-    position:absolute;
+    position:relative;
     top:0px;
     left:0px;
     z-index:1;
@@ -21,15 +21,15 @@ body{
 }
 #canvasContainer{
     position:relative;
-    width:700px;
+    width:1000px;
     height:700px;
 }
 #inventory_pointer{
     position:absolute;
     top:613px;
-    left:33px;
+    left:218px;
     /*
-    left:33px; shift 70px every slot
+    left:218px; shift 70px every slot
     */
     z-index:2;
 }

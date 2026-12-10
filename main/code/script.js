@@ -128,7 +128,7 @@ const canvas = document.getElementById("canvas");
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb); // Sky blue
 
-const camera = new THREE.PerspectiveCamera(60, 700 / 700, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(70, canvas.width / canvas.height, 0.1, 1000);
 camera.position.set(4.5, 2, 10);
 camera.lookAt(0, 0, 0);
 
@@ -229,7 +229,7 @@ const itemList = [
 ]
 const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false });
 renderer.setPixelRatio(1)
-renderer.setSize(700, 700);
+renderer.setSize(canvas.width, canvas.height);
 
 const controls = new PointerLockControls(camera, renderer.domElement);
 canvas.addEventListener('click', () => {
@@ -240,16 +240,18 @@ buildMap()
 const player = {
   position:[4.5, 2, 10],
   dir:0,
-  boundingBox:[
+  hitBox:[
     [4.2, 4.8],
-    [2, 0],
+    [1.9, 0],
     [9.7, 10.3]
   ],
+  velocity:[0, 0, 0],
   facingCoord:null,
   facingBlock:null,
   facingSide:null,
   setCoord:null,
-  speed:0.2,
+  distanceToTarget:null,
+  speed:0.15,
   hitting:false,
   hitCooldown:0,
   intCooldown:0,
@@ -266,7 +268,7 @@ window.addEventListener("keydown", (event)=>{
   const numkey = Number(event.key)
   if(numkey){
     player.inventory_index = numkey
-    inventory_pointer.style.left = `${33+70*(numkey-1)}px`
+    inventory_pointer.style.left = `${148+70*(numkey-1)}px`
     player.holding = itemList[player.inventory[numkey - 1] - 1]
   }
 })
@@ -308,6 +310,11 @@ function movePlayer(){
   }else{
     ctrlKey = false;
   }
+  player.hitBox = [
+    [player.position[0]-0.3, player.position[0]+0.3],
+    [player.position[1]-0.1, player.position[1]-2],
+    [player.position[2]-0.3, player.position[2]+0.3]
+  ]
 }
 function updateAngle(){
   controls.getDirection(direction);
@@ -340,7 +347,7 @@ function blockPointer(){
     player.setCoord = null
     return;
   }
-  pointer.visible=true;
+  pointer.visible = (player.distanceToTarget < 5)
   player.facingBlock = objectInFront.block
   player.facingSide = objectInFront.side
   player.facingCoord = player.facingBlock.position
@@ -375,6 +382,7 @@ document.addEventListener('keydown', (event) => {
 })
 
 function interaction(){
+  if(player.distanceToTarget > 5)return;
   if(!controls.isLocked){
     player.hitCooldown = 2;
     player.intCooldown = 2;
@@ -391,8 +399,7 @@ function interaction(){
   }
 
   if(player.interact && player.facingCoord && player.intCooldown <= 0){
-    const distance = Math.hypot(player.setCoord.x-player.position[0], player.setCoord.y+0.5-player.position[1], player.setCoord.z-player.position[2])
-    if(player.holding.type === "block" && !outOfBound(player.setCoord) && distance > 1){
+    if(player.holding.type === "block" && !outOfBound(player.setCoord) && player.distanceToTarget > 1){
       const blockMaterial = blockMaterials[player.holding.textureID - 1]
       const block = new THREE.Mesh(blockGeometry, blockMaterial);
       block.position.set(player.setCoord.x, player.setCoord.y, player.setCoord.z)
@@ -410,6 +417,7 @@ function interaction(){
 const outOfBound = (p) => (p.x < 0 || p.x > 10 || p.y < 0 || p.y > 7 || p.z < 0 || p.z > 10)
 
 function gameLoop(){
+  if(player.facingCoord)player.distanceToTarget = Math.hypot(player.facingCoord.x-player.position[0], player.facingCoord.y+0.5-player.position[1], player.facingCoord.z-player.position[2])
   movePlayer()
   updateAngle()
   camera.position.set(player.position[0], player.position[1], player.position[2]);
@@ -426,14 +434,15 @@ function drawUI(){
   const hotbar_img = new Image()
   hotbar_img.src = `../assets/hotbar_textures.png?t=${Date.now()}`
   hotbar_img.onload=()=>{
-    ctx.drawImage(hotbar_img, 35, 615, 637, 77)
-    for(let i = 0; i < 9; i++){
-      const itemData = itemList[player.inventory[i] - 1]
-      if(itemData.type === "block"){
-        const blockTextureImage = new Image();
-        blockTextureImage.src = `../assets/block_textures.png?t=${Date.now()}`;
-        blockTextureImage.onload=()=>{
-          ctx.drawImage(blockTextureImage, 0, (itemData.textureID-1)*48, 48, 48, 33+70*i + 17, 615 + 15, 48, 48);
+    ctx.drawImage(hotbar_img, 150, 615, 637, 77)
+
+    const blockTextureImage = new Image();
+    blockTextureImage.src = `../assets/block_textures.png?t=${Date.now()}`;
+    blockTextureImage.onload=()=>{
+      for(let i = 0; i < 9; i++){
+        const itemData = itemList[player.inventory[i] - 1]
+        if(itemData.type === "block"){
+          ctx.drawImage(blockTextureImage, 0, (itemData.textureID-1)*48, 48, 48, 148+70*i + 17, 615 + 15, 48, 48);
         }
       }
     }
