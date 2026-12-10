@@ -240,11 +240,12 @@ buildMap()
 const player = {
   position:[4.5, 2, 10],
   dir:0,
-  hitBox:[
+  hitbox:[
     [4.2, 4.8],
-    [1.9, 0],
+    [0, 1.9],
     [9.7, 10.3]
   ],
+  hitboxNear:[],
   velocity:[0, 0, 0],
   facingCoord:null,
   facingBlock:null,
@@ -275,46 +276,75 @@ window.addEventListener("keydown", (event)=>{
 player.holding = itemList[player.inventory[player.inventory_index - 1] - 1]
 
 window.addEventListener("keyup", (event)=>{keys[event.key]=false})
-player.position = [5.5, 3, 12]
+player.position = [10, 10, 12]
 //to clarify, the angle part is AI, i can't figure out a way to get it
 const direction = new THREE.Vector3();
 controls.getDirection(direction);
 let yawRadians = Math.atan2(direction.z, direction.x);
 player.dir = yawRadians
 
+function updateHitbox(){
+  player.hitbox = [
+    [player.position[0]-0.3, player.position[0]+0.3],
+    [player.position[1]-1.5, player.position[1]],
+    [player.position[2]-0.3, player.position[2]+0.3]
+  ]
+}
 function movePlayer(){
+  const oldX = player.position[0]
+  const oldY = player.position[1]
+  const oldZ = player.position[2]
+  let newX = oldX;
+  let newY = oldY;
+  let newZ = oldZ;
   if(keys["w"] || keys["W"]){
-    player.position[0]+=player.speed*Math.cos(player.dir)
-    player.position[2]+=player.speed*Math.sin(player.dir)
+    newX = player.position[0]+player.speed*Math.cos(player.dir)
+    newZ = player.position[2]+player.speed*Math.sin(player.dir)
   }
   if(keys["a"] || keys["A"]){
-    player.position[0]+=player.speed*Math.cos(player.dir-Math.PI/2)
-    player.position[2]+=player.speed*Math.sin(player.dir-Math.PI/2)
+    newX = player.position[0]+player.speed*Math.cos(player.dir-Math.PI/2)
+    newZ = player.position[2]+player.speed*Math.sin(player.dir-Math.PI/2)
   }
   if(keys["s"] || keys["S"]){
-    player.position[0]-=player.speed*Math.cos(player.dir)
-    player.position[2]-=player.speed*Math.sin(player.dir)
+    newX = player.position[0]-player.speed*Math.cos(player.dir)
+    newZ = player.position[2]-player.speed*Math.sin(player.dir)
   }
   if(keys["d"] || keys["D"]){
-    player.position[0]+=player.speed*Math.cos(player.dir+Math.PI/2)
-    player.position[2]+=player.speed*Math.sin(player.dir+Math.PI/2)
+    newX = player.position[0]+player.speed*Math.cos(player.dir+Math.PI/2)
+    newZ = player.position[2]+player.speed*Math.sin(player.dir+Math.PI/2)
+  }
+  if (keys["p"]){
+    //for debug purposes
   }
   if(keys[" "]){
-    player.position[1]+=player.speed
+    newY = player.position[1]+player.speed
   }
   if(keys["Shift"]){
-    player.position[1]-=player.speed
+    newY = player.position[1]-player.speed
   }
   if(keys["Control"]){
     ctrlKey = true;
   }else{
     ctrlKey = false;
   }
-  player.hitBox = [
-    [player.position[0]-0.3, player.position[0]+0.3],
-    [player.position[1]-0.1, player.position[1]-2],
-    [player.position[2]-0.3, player.position[2]+0.3]
-  ]
+  player.position[0] = newX;
+  updateHitbox()
+  if(colliding()){
+    player.position[0] = oldX
+    updateHitbox()
+  }
+  player.position[1] = newY;
+  updateHitbox()
+  if(colliding()){
+    player.position[1] = oldY
+    updateHitbox()
+  }
+  player.position[2] = newZ;
+  updateHitbox()
+  if(colliding()){
+    player.position[2] = oldZ
+    updateHitbox()
+  }
 }
 function updateAngle(){
   controls.getDirection(direction);
@@ -387,7 +417,7 @@ function interaction(){
     player.hitCooldown = 2;
     player.intCooldown = 2;
   }
-  if(player.hitting && player.facingCoord && player.hitCooldown <= 0){
+  if(player.hitting && player.facingCoord && player.hitCooldown <= 0 && map[player.facingCoord.x + player.facingCoord.z * width + player.facingCoord.y * width * length] !== 2){
     scene.remove(player.facingBlock)
     map[player.facingCoord.x + player.facingCoord.z * width + player.facingCoord.y * width * length] = 0
     player.hitCooldown = 1
@@ -416,8 +446,45 @@ function interaction(){
 }
 const outOfBound = (p) => (p.x < 0 || p.x > 10 || p.y < 0 || p.y > 7 || p.z < 0 || p.z > 10)
 
+function checkHitboxNear(){
+  let checkArea = []
+  const r = 1;
+  for(let i = 0; i < 3; i++){
+    checkArea.push([Math.floor(player.hitbox[i][0]) - r, Math.floor(player.hitbox[i][1]) + r])
+  }
+  let solidBlocks = []
+  for(let x = checkArea[0][0]; x <= checkArea[0][1]; x++){
+    for(let y = checkArea[1][0]; y <= checkArea[1][1]; y++){
+      for(let z = checkArea[2][0]; z <= checkArea[2][1]; z++){
+        if (outOfBound({ x, y, z })) continue;
+        const index = x + z * width + y * width * length
+        if(map[index])solidBlocks.push(index)
+      }
+    }
+  }
+  let nearbyBoxHitbox = []
+  for(const index of solidBlocks){
+    const y = Math.floor(index/(width*length))
+    const x = (index%(width*length))%length
+    const z = Math.floor((index%(width*length))/length)
+    nearbyBoxHitbox.push([[x - 0.5, x + 0.5], [y - 0.5, y + 0.5], [z - 0.5, z + 0.5]])
+  }
+  player.hitboxNear = nearbyBoxHitbox
+}
+function colliding(){
+  for(const box of player.hitboxNear){
+    if(box[0][1] > player.hitbox[0][0] &&
+    box[1][1] > player.hitbox[1][0] &&
+    box[2][1] > player.hitbox[2][0] &&
+    box[0][0] < player.hitbox[0][1] &&
+    box[1][0] < player.hitbox[1][1] &&
+    box[2][0] < player.hitbox[2][1])return true;
+  }
+  return false;
+}
 function gameLoop(){
   if(player.facingCoord)player.distanceToTarget = Math.hypot(player.facingCoord.x-player.position[0], player.facingCoord.y+0.5-player.position[1], player.facingCoord.z-player.position[2])
+  checkHitboxNear()
   movePlayer()
   updateAngle()
   camera.position.set(player.position[0], player.position[1], player.position[2]);
@@ -435,7 +502,6 @@ function drawUI(){
   hotbar_img.src = `../assets/hotbar_textures.png?t=${Date.now()}`
   hotbar_img.onload=()=>{
     ctx.drawImage(hotbar_img, 150, 615, 637, 77)
-
     const blockTextureImage = new Image();
     blockTextureImage.src = `../assets/block_textures.png?t=${Date.now()}`;
     blockTextureImage.onload=()=>{
