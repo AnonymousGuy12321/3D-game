@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div id="canvasContainer">
-            <canvas id="canvas" width="1000" height="700"></canvas>
-            <canvas id="ui" width="1000" height="700"></canvas>
-            <img src="../assets/inventory_pointer_textures.png" id="inventory_pointer">
-        </div>
-        <script type="importmap">
-        {
-            "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
-                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
-            }
+  <head>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="canvasContainer">
+      <canvas id="canvas" width="1000" height="700"></canvas>
+      <canvas id="ui" width="1000" height="700"></canvas>
+      <img src="../assets/inventory_pointer_textures.png" id="inventory_pointer">
+    </div>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
         }
-        </script>
-        <script src="script.js" type="module"></script>
-    </body>
+      }
+    </script>
+    <script src="js/loop.js" type="module"></script>
+  </body>
 </html>
