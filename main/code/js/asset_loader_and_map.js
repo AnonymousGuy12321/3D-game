@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { WIDTH, LENGTH } from './data.js';
+import { WIDTH, LENGTH, getMapIndex } from './data.js';
 import { scene } from './THREE_setup.js';
 
 const nestedMap = [
@@ -125,7 +125,7 @@ const nestedMap = [
   ]
 ]
 
-export const map = nestedMap.flat(2); 
+export const map = new Uint8Array(nestedMap.flat(2)); 
 
 const loader = new THREE.TextureLoader();
 
@@ -160,7 +160,7 @@ function getTile2(col) {
   return new THREE.MeshLambertMaterial({
     map: tile,
     alphaTest: 0.5,
-    side: THREE.DoubleSide,
+    side: THREE.FrontSide,
   });
 }
 
@@ -169,7 +169,7 @@ for (let i = 0; i < 6; i++) {
   pointerMaterials.push(getTile2(0));
 }
 
-export const blockGeometry = new THREE.BoxGeometry(1, 1, 1);
+export const blockGeometry = new THREE.BoxGeometry(0.999, 0.999, 0.999);//to prevent visual clutter and all that sh*t
 export const blockMaterials = [];
 for (let i = 1; i <= types; i++) {
   const row = i - 1;
@@ -182,7 +182,7 @@ for (let i = 1; i <= types; i++) {
     getTile(5, row), // Back
   ]);
 }
-
+export let meshArray = []
 export function buildMap() {
   for (let i = 0; i < map.length; i++) {
     const y = Math.floor(i / (WIDTH * LENGTH));
@@ -194,7 +194,21 @@ export function buildMap() {
     const block = new THREE.Mesh(blockGeometry, blockMaterial);
     block.position.set(x, y, z);
     scene.add(block);
+    meshArray.push(block)
   }
 }
-
+export function visibility(){
+  function isBuried(index){
+    return(map[index + 1] || map[index - 1] || map[index + WIDTH] || map[index - WIDTH] || map[index + WIDTH * LENGTH] || map[index - WIDTH * LENGTH] )
+  }
+  for(const mesh of meshArray){
+    const index = getMapIndex(mesh.position.x, mesh.position.y, mesh.position.z)
+    if(isBuried(index)){
+      mesh.visible = false;
+    }else{
+      mesh.visible = true;
+    }
+  }
+}
+visibility()
 buildMap();

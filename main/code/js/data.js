@@ -33,11 +33,11 @@ export const input = {
 };
 
 export const player = {
-  position: [4.5, 2.5, 10],
+  position: [4.5, 3.5, 10],
   dir: 0,
   hitbox: [
     [4.2, 4.8],
-    [1.0, 2.5],
+    [2.0, 3.5],
     [9.7, 10.3],
   ],
   hitboxNear: [],

@@ -47,6 +47,7 @@ document.addEventListener("keydown", (event) => {
     if (event.repeat) return;
     if (player.flyToggleInterval > 0) {
       player.flyMode = !player.flyMode;
+      console.log(player.flyMode)
       player.velocity[1] = 0;
       player.flyToggleInterval = 0;
     } else {
@@ -66,11 +67,13 @@ function updateHitbox() {
 export function movePlayer() {
   const keys = input.keys;
   const oldX = player.position[0];
+  const oldY = player.position[1];
   const oldZ = player.position[2];
   let newX = oldX;
+  let newY = oldY;
   let newZ = oldZ;
 
-  // Horizontal movement (normalized so diagonals aren't 41% faster)
+  // Horizontal movement
   let forward = 0;
   let right = 0;
   if (keys["w"] || keys["W"]) forward += 1;
@@ -86,21 +89,8 @@ export function movePlayer() {
 
   input.ctrlKey = Boolean(keys["Control"]);
 
-  // Vertical movement: Fly Mode vs Gravity + Jumping
-  if (player.flyMode) {
-    player.velocity[1] = 0;
-    if (keys[" "]) player.velocity[1] = player.speed;
-    if (keys["Shift"]) player.velocity[1] = -player.speed;
-  } else {
-    if (keys[" "] && player.blockBelow) {
-      player.velocity[1] = 0.28; // Jump impulse
-      player.blockBelow = false;
-    }
-    player.velocity[1] = Math.max(player.velocity[1] - 0.015, -0.5); // Gravity + terminal velocity
-  }
-
-  newX += player.velocity[0];
-  newZ += player.velocity[2];
+  if (keys[" "]) newY += player.speed;
+  if (keys["Shift"]) newY -= player.speed;
 
   // X Collision
   player.position[0] = newX;
@@ -110,22 +100,12 @@ export function movePlayer() {
     updateHitbox();
   }
 
-  // Y Collision with flush block snapping
-  player.position[1] += player.velocity[1];
+  // Y Collision
+  player.position[1] = newY;
   updateHitbox();
-  const hitBoxY = colliding();
-  if (hitBoxY) {
-    if (player.velocity[1] < 0) {
-      player.position[1] = hitBoxY[1][1] + 1.5; // Snap feet flush to block top
-      player.blockBelow = true;
-    } else if (player.velocity[1] > 0) {
-      player.position[1] = hitBoxY[1][0]; // Snap head flush to block bottom
-      player.blockBelow = false;
-    }
-    player.velocity[1] = 0;
+  if (colliding()) {
+    player.position[1] = oldY;
     updateHitbox();
-  } else {
-    player.blockBelow = false;
   }
 
   // Z Collision

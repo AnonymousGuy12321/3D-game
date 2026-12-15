@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { player, getMapIndex, outOfBound } from './data.js';
 import { scene, controls } from './THREE_setup.js';
-import { map, blockMaterials, blockGeometry } from './asset_loader_and_map.js';
+import { map, blockMaterials, blockGeometry, meshArray, visibility } from './asset_loader_and_map.js';
 
 export function interaction() {
   if (player.distanceToTarget === null || player.distanceToTarget > 5) return;
@@ -17,8 +17,10 @@ export function interaction() {
     const targetIndex = getMapIndex(player.facingCoord.x, player.facingCoord.y, player.facingCoord.z);
     if (map[targetIndex] !== 2) { // Bedrock (2) is unbreakable
       scene.remove(player.facingBlock);
+      meshArray = meshArray.filter(m=>{getMapIndex(m.x, m.y, m.z) !== targetIndex})
       map[targetIndex] = 0;
       player.hitCooldown = 1;
+      visibility()
     }
   }
 
@@ -41,7 +43,9 @@ export function interaction() {
         const block = new THREE.Mesh(blockGeometry, blockMaterial);
         block.position.set(player.setCoord.x, player.setCoord.y, player.setCoord.z);
         scene.add(block);
+        meshArray.push(block)
         map[placeIndex] = player.holding.textureID;
+        visibility();
       }
     }
     player.intCooldown = 1;
