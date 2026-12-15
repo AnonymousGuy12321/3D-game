@@ -1,6 +1,6 @@
-export const WIDTH = 11;
-export const LENGTH = 11;
-export const HEIGHT = 8;
+export const WIDTH = 1;
+export const LENGTH = 1;
+export const HEIGHT = 1;
 
 export const getMapIndex = (x, y, z) => x + z * WIDTH + y * WIDTH * LENGTH;
 
@@ -57,5 +57,5 @@ export const player = {
   intCooldown: 0,
   holding: null,
   inventory_index: 1,
-  inventory:[1, 2, 3, 4, 5, 6, 7, 8, 9]
+  inventory:[1, 2, 3, 4, 5, 6, 7, 8, 15]
 };

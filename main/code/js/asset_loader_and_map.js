@@ -132,7 +132,7 @@ const loader = new THREE.TextureLoader();
 const atlas_blocks = await loader.loadAsync(`../assets/block_textures.png?t=${Date.now()}`);
 atlas_blocks.magFilter = THREE.NearestFilter;
 atlas_blocks.colorSpace = THREE.SRGBColorSpace;
-const types = 9;
+const types = 15;
 const rowLength = 6;
 
 function getTile(col, row) {
