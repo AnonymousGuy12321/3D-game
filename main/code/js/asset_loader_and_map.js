@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { WIDTH, LENGTH, getMapIndex } from './data.js';
+import { WIDTH, LENGTH, HEIGHT, getMapIndex } from './data.js';
 import { scene } from './THREE_setup.js';
 
 const nestedMap = [
@@ -169,7 +169,7 @@ for (let i = 0; i < 6; i++) {
   pointerMaterials.push(getTile2(0));
 }
 
-export const blockGeometry = new THREE.BoxGeometry(0.999, 0.999, 0.999);//to prevent visual clutter and all that sh*t
+export const blockGeometry = new THREE.BoxGeometry(1, 1, 1);
 export const blockMaterials = [];
 for (let i = 1; i <= types; i++) {
   const row = i - 1;
@@ -190,25 +190,49 @@ export function buildMap() {
     const z = Math.floor((i % (WIDTH * LENGTH)) / LENGTH);
     const id = map[i];
     if (!id) continue;
-    const blockMaterial = blockMaterials[id - 1];
+    const blockMaterial = blockMaterials[id - 1].map((mat) => mat.clone());
+
     const block = new THREE.Mesh(blockGeometry, blockMaterial);
     block.position.set(x, y, z);
     scene.add(block);
     meshArray.push(block)
   }
 }
+function isEdge(index) {
+  const layerSize = WIDTH * LENGTH;
+  const x = (index % layerSize) % LENGTH;
+  const y = Math.floor(index / layerSize);
+  const z = Math.floor((index % layerSize) / LENGTH);
+
+  return (
+    x === 0 || x === LENGTH - 1 ||
+    y === 0 || y === HEIGHT - 1 ||
+    z === 0 || z === WIDTH - 1
+  );
+}
 export function visibility(){
-  function isBuried(index){
-    return(map[index + 1] || map[index - 1] || map[index + WIDTH] || map[index - WIDTH] || map[index + WIDTH * LENGTH] || map[index - WIDTH * LENGTH] )
+  function buriedTiles(index){
+    if(isEdge(index))return [0, 0, 0, 0, 0, 0];
+    const offsets = [1, -1, WIDTH*LENGTH, -WIDTH*LENGTH, LENGTH, -LENGTH]
+    const tilesBuriedBool = []
+    for(let i = 0; i < 6; i++){
+      tilesBuriedBool.push(
+        (map[index + offsets[i]] !== 0)
+      )
+    }
+    return tilesBuriedBool;
   }
   for(const mesh of meshArray){
     const index = getMapIndex(mesh.position.x, mesh.position.y, mesh.position.z)
-    if(isBuried(index)){
-      mesh.visible = false;
-    }else{
-      mesh.visible = true;
+    const tilesBuriedBool = buriedTiles(index)
+    for(let i = 0; i < 6; i++){
+      if(tilesBuriedBool[i]){
+        mesh.material[i].visible = false;
+      }else{
+        mesh.material[i].visible = true;
+      }
     }
   }
 }
-visibility()
 buildMap();
+visibility()

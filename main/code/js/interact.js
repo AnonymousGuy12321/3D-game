@@ -17,7 +17,8 @@ export function interaction() {
     const targetIndex = getMapIndex(player.facingCoord.x, player.facingCoord.y, player.facingCoord.z);
     if (map[targetIndex] !== 2) { // Bedrock (2) is unbreakable
       scene.remove(player.facingBlock);
-      meshArray = meshArray.filter(m=>{getMapIndex(m.x, m.y, m.z) !== targetIndex})
+      const index = meshArray.findIndex(m=>{getMapIndex(m.x, m.y, m.z) === targetIndex})
+      meshArray.splice(index, 1)
       map[targetIndex] = 0;
       player.hitCooldown = 1;
       visibility()
