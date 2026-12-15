@@ -25,6 +25,12 @@ export const itemList = [
   new Item("leaves", "block", 7),
   new Item("dirt", "block", 8),
   new Item("sand", "block", 9),
+  new Item("gravel", "block", 10),
+  new Item("water", "block", 11),
+  new Item("checker", "block", 12),
+  new Item("fire", "block", 13),
+  new Item("stone_bricks", "block", 14),
+  new Item("metal_casing", "block", 15)
 ];
 
 export const input = {
@@ -57,5 +63,5 @@ export const player = {
   intCooldown: 0,
   holding: null,
   inventory_index: 1,
-  inventory:[6, 7, 8, 9, 10, 11, 12, 13, 14]
+  inventory:[7, 8, 9, 10, 11, 12, 13, 14, 15]
 };
